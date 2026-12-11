@@ -8,236 +8,382 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Fußball">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0c5a39">
+<meta name="theme-color" content="#0b4f33">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: knapp, sachlich wie eine TV-Programmzeitschrift am Stadioneingang
-   IDEA: Anzeigetafel + Sendeplan – die Anstoßzeit hängt groß links, Sender rechts
-   PICTURE: der Tagesplan selbst, oben unter einem Rasen-Band
-   COLOUR and TYPE: Rasengrün dominant, Kreideweiß, Live-Rot als Akzent; Barlow Condensed + Barlow
-   LAYOUT: grünes Kopfband mit Tagesnavigation & Filtern, darunter Wettbewerbsblöcke mit Zeilen */
 :root{color-scheme:light dark;
---bg:light-dark(#f3f5f0,#0b1a14);--ink:light-dark(#10211a,#e9efe9);--mut:light-dark(#5b6b63,#9fb1a7);
---pitch:light-dark(#0c5a39,#0f3d2b);--pitch2:light-dark(#0a4d31,#0c3324);--line:light-dark(#dde3dc,#1f3229);
---card:light-dark(#ffffff,#11251c);--live:#e5322b;
---bl:#d20515;--cl:#1d3c8f;--el:#e0711a;--ecl:#14916b;--nl:#6b4bb8;--dfb:#b8860b}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+--bg:light-dark(#eef1ec,#0a1510);--ink:light-dark(#11201a,#e8efe9);--mut:light-dark(#5e6d65,#93a59b);
+--card:light-dark(#fff,#12211a);--line:light-dark(#dfe5de,#1e3027);--soft:light-dark(#f4f7f3,#172a21);
+--pitch:#0b4f33;--pitch2:#0a4630;--live:#e0342b;--free:light-dark(#fff2cc,#3b3012);--freeb:light-dark(#e9cf7c,#6b5521);
+--bl:#d20515;--dfb:#b8860b;--cl:#2346a8;--el:#e0711a;--ecl:#14916b;--nl:#6b4bb8}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
-.top{background:repeating-linear-gradient(90deg,var(--pitch) 0 64px,var(--pitch2) 64px 128px);color:#fff;padding:clamp(20px,3.5vw,40px) max(5vw,16px) 22px;padding-top:max(clamp(20px,3.5vw,40px),calc(env(safe-area-inset-top) + 8px))}
-.wrap{max-width:980px;margin:0 auto}
-h1{font:700 clamp(34px,6vw,52px)/1.02 "Barlow Condensed",sans-serif;margin:0;text-wrap:balance}
-.date{font:500 20px/1.2 "Barlow Condensed",sans-serif;opacity:.9;margin-top:6px}
-.nav{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap;align-items:center}
-.nav button,.chip{font:600 16px Barlow,sans-serif;min-height:44px;border-radius:999px;cursor:pointer}
-.nav button{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);padding:0 18px}
-.nav button:hover{background:rgba(255,255,255,.24)}
-.nav button[disabled]{opacity:.4;cursor:default}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.chip{border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;padding:0 14px;display:inline-flex;align-items:center;gap:8px}
-.chip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
-.chip[aria-pressed=false]{opacity:.5;text-decoration:line-through}
-button:focus-visible{outline:3px solid #ffe14d;outline-offset:2px}
-main{padding:24px max(5vw,16px) 48px}
-.comp{margin:0 0 28px}
-.comp h2{font:700 24px/1.1 "Barlow Condensed",sans-serif;margin:0 0 10px;display:flex;align-items:center;gap:10px}
-.comp h2 i{width:6px;height:24px;border-radius:2px;background:var(--c)}
-.comp h2 small{font:500 15px Barlow,sans-serif;color:var(--mut)}
-.row{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px}
-.t{font:700 34px/1 "Barlow Condensed",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
-.st{display:block;font:600 13px Barlow,sans-serif;color:var(--mut);margin-top:4px}
-.st.live{color:var(--live)}.st.live::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--live);margin-right:6px;animation:p 1.4s infinite}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #ffd84d;outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto}
+/* Kopf */
+.top{position:sticky;top:0;z-index:5;background:repeating-linear-gradient(90deg,var(--pitch) 0 56px,var(--pitch2) 56px 112px);color:#fff;
+ padding:calc(env(safe-area-inset-top) + 12px) max(4vw,14px) 10px;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.row1{display:flex;align-items:center;gap:10px}
+.ttl{flex:1}
+h1{font:700 30px/1 "Barlow Condensed",sans-serif;margin:0}
+.date{font:500 15px/1.3 Barlow,sans-serif;opacity:.85;margin-top:3px}
+.nav{display:flex;gap:6px}
+.ib{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font-size:22px;line-height:1;display:grid;place-items:center}
+.ib:disabled{opacity:.35}
+.row2{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.row2::-webkit-scrollbar{display:none}
+.pill{flex:none;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.pill i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.pill[aria-pressed=false]{opacity:.45}
+.pill.res[aria-pressed=true]{background:#fff;color:var(--pitch);border-color:#fff}
+.pill.today{background:rgba(255,255,255,.16)}
+/* Liste */
+main{padding:16px max(4vw,14px) calc(40px + env(safe-area-inset-bottom))}
+.comp{margin:0 0 22px}
+.comp h2{font:700 21px/1.1 "Barlow Condensed",sans-serif;margin:0 0 8px;display:flex;align-items:baseline;gap:8px}
+.comp h2::before{content:"";width:5px;height:18px;border-radius:2px;background:var(--c);align-self:center}
+.comp h2 small{font:500 14px Barlow,sans-serif;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.m{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 12px;padding:12px 14px;border-top:1px solid var(--line)}
+.m:first-child{border-top:0}
+.t{font:700 24px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:2px}
+.st{display:block;font:600 12px/1.2 Barlow,sans-serif;color:var(--mut);margin-top:5px}
+.st.live{color:var(--live)}
+.st.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--live);margin-right:5px;vertical-align:1px;animation:p 1.4s infinite}
 @keyframes p{50%{opacity:.25}}
 @media(prefers-reduced-motion:reduce){.st.live::before{animation:none}}
-.m{font-weight:600;font-size:17px;line-height:1.3}
-.m span{color:var(--mut);font-weight:500;padding:0 6px}
-.de{display:inline-block;font:600 12px Barlow;color:var(--mut);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:2px}
-.tv{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.tv b{font:600 14px Barlow,sans-serif;white-space:nowrap;padding:5px 10px;border-radius:6px;background:light-dark(#eef2ee,#1a3328);border:1px solid var(--line)}
-.tv b.free{background:light-dark(#fff3d6,#3a2f12);border-color:light-dark(#f0d48a,#6b5520)}
-.done{opacity:.55}.done:has(.res){opacity:1}
-.nav button[aria-pressed=true]{background:#fff;color:var(--pitch);border-color:#fff}
-.res{display:inline-flex;align-items:center;min-height:36px;margin-top:6px;font:600 14px Barlow,sans-serif;color:var(--live);text-decoration:none;border:1px solid currentColor;border-radius:6px;padding:0 10px}
-.pk{display:inline-block;margin-top:6px;font:600 13px Barlow,sans-serif;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.teams{display:grid;gap:5px}
+.tm{display:flex;align-items:center;gap:8px;font-weight:600;font-size:16px;line-height:1.25}
+.tm img,.tm .ph{width:22px;height:22px;flex:none;object-fit:contain}
+.tm .ph{border-radius:50%;background:var(--soft);border:1px solid var(--line)}
+.tm span{overflow:hidden;text-overflow:ellipsis}
+.tm b{margin-left:auto;font:700 20px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;padding-left:10px}
+.tm.win span{font-weight:700}
+.meta{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.tv{font:600 12.5px Barlow,sans-serif;padding:3px 8px;border-radius:6px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+.tv.free{background:var(--free);border-color:var(--freeb)}
+.pk{font:600 12.5px Barlow,sans-serif;padding:3px 9px;border-radius:999px;white-space:nowrap;color:var(--mut);border:1px solid var(--line)}
 .pk.full{color:#fff;background:var(--pitch);border-color:var(--pitch)}
-.why{font:500 13px Barlow,sans-serif;color:var(--mut);margin-left:8px}
-.score{display:inline-block;margin-top:6px;font:700 26px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;background:var(--ink);color:var(--bg);padding:4px 10px;border-radius:6px}
-.res:hover{background:light-dark(#fdeceb,#3a1513)}
-.empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:24px;font-size:17px}
-.empty strong{display:block;font:700 26px/1.1 "Barlow Condensed",sans-serif;margin-bottom:6px}
-.empty button{margin-top:12px;font:600 16px Barlow;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--pitch);color:#fff;cursor:pointer}
-.notes{border-top:1px solid var(--line);padding-top:18px;color:var(--mut);font-size:15px}
-.live-st{font-weight:600}.notes p{margin:0 0 8px;max-width:70ch}
-@media(max-width:600px){.row{grid-template-columns:70px minmax(0,1fr);gap:4px 12px}.t{font-size:28px}.tv{grid-column:2;justify-content:flex-start}}
+.why{font-size:13px;color:var(--mut)}
+.de{font:700 11px Barlow;color:var(--mut);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.note{grid-column:2;font-size:13px;color:var(--mut);margin-top:4px}
+.note a{color:var(--live);font-weight:600}
+.done .t{opacity:.55}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:22px;font-size:16px}
+.empty strong{display:block;font:700 24px/1.1 "Barlow Condensed",sans-serif;margin-bottom:6px}
+.empty button{margin-top:12px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--pitch);color:#fff;font-weight:600}
+.status{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin:0 0 14px}
+.status span::before{content:"●";margin-right:5px;color:var(--c,#3a9d5d)}
+.status .warn::before{color:#d98a00}.status .err::before{color:var(--live)}
+.foot{border-top:1px solid var(--line);padding-top:14px;color:var(--mut);font-size:14px}
+.foot p{margin:0 0 8px;max-width:70ch}
+.loading{color:var(--mut);font-size:15px;padding:8px 2px}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-<h1 id="title">Fußball heute</h1>
-<div class="date" id="date"></div>
-<div class="nav">
-<button id="prev" aria-label="Vorheriger Tag">‹ Zurück</button>
-<button id="today">Heute</button>
-<button id="next" aria-label="Nächster Tag">Weiter ›</button>
-<button id="res" aria-pressed="false">Ergebnisse: aus</button>
-</div>
-<div class="chips" id="chips"></div>
+ <div class="row1">
+  <div class="ttl"><h1 id="title">Fußball heute</h1><div class="date" id="date"></div></div>
+  <div class="nav">
+   <button class="ib" id="prev" aria-label="Vorheriger Tag">‹</button>
+   <button class="ib" id="next" aria-label="Nächster Tag">›</button>
+  </div>
+ </div>
+ <div class="row2" id="chips"></div>
 </div></header>
 <main><div class="wrap">
-<div id="list"></div>
-<div class="notes">
-<p><strong>Sender-Regeln:</strong> Bundesliga Fr 20:30 und Sa 18:30 bei Sky, Sa 15:30 Einzelspiele bei Sky und Konferenz bei DAZN, sonntags alles bei DAZN. Champions League bei DAZN, je Spieltag ein Dienstagsspiel exklusiv bei Prime Video. Europa- und Conference League bei RTL+ (Auswahl), Spiele deutscher Klubs in der Regel auch bei Sky; ein Spiel pro Abend frei bei RTL oder Nitro – welches, wird kurzfristig festgelegt.</p>
-<p><strong>Seh-Tipp:</strong> „Ganz schauen“ oder „Highlights reichen“ ist eine Einschätzung vor dem Spiel nach Paarung, Rivalität, Topspiel-Status und deutscher Beteiligung – nie nach Spielverlauf oder Ergebnis, also spoilerfrei.</p>
-<p><strong>DFB-Pokal:</strong> Sky zeigt alle Spiele, ausgewählte zusätzlich frei bei ARD, ZDF oder RTL. Viertelfinale am 2./3. und 9./10.2.2027.</p>
-<p><strong>Nations League:</strong> Die Ligaphase endete am 17.11.2026, weiter geht es erst mit Viertelfinale/Play-offs vom 25.–30.3.2027.</p>
-<p class="live-st" id="rs">Live-Daten werden geladen …</p>
-<p>Bundesliga und DFB-Pokal kommen live von OpenLigaDB (Spielplan, Anstoßzeiten, Ergebnisse) – Sender werden nach den festen Sendeplätzen zugeordnet. Champions, Europa und Conference League sind fest hinterlegt bis zur Winterpause. Alle Zeiten MEZ. Ergebnisse bleiben verborgen, bis du „Ergebnisse: an“ tippst.</p>
-</div>
+ <div class="status" id="status" aria-live="polite"></div>
+ <div id="list"><p class="loading">Lade Spiele …</p></div>
+ <div class="foot">
+  <p><strong>Datenquellen:</strong> Bundesliga und DFB-Pokal live von OpenLigaDB, Europapokale und Nations League live von ESPN. Fällt eine Quelle aus, springt die andere ein; sonst zeigt die App den zuletzt geladenen Stand bzw. den hinterlegten Spielplan.</p>
+  <p><strong>Sender:</strong> Bundesliga Fr 20:30 und Sa 18:30 Sky, Sa 15:30 Sky (Einzelspiele) und DAZN (Konferenz), sonntags DAZN. Champions League DAZN, je Spieltag ein Spiel bei Prime Video. DFB-Pokal Sky, ausgewählte Spiele frei bei ARD, ZDF oder RTL. Europa- und Conference League RTL+, mit deutschen Teams meist auch Sky. Gelb markiert: frei empfangbar.</p>
+  <p><strong>Seh-Tipp</strong> („Ganz schauen“) ist eine Einschätzung vor dem Spiel, nie nach Verlauf. Ergebnisse bleiben verborgen, bis du „Ergebnisse“ einschaltest. Alle Zeiten MEZ.</p>
+ </div>
 </div></main>
 <script>
 {
-const C={bl:{n:"Bundesliga",c:"var(--bl)"},dfb:{n:"DFB-Pokal",c:"var(--dfb)"},cl:{n:"Champions League",c:"var(--cl)"},el:{n:"Europa League",c:"var(--el)"},ecl:{n:"Conference League",c:"var(--ecl)"},nl:{n:"Nations League",c:"var(--nl)"}};
-const SKY=["Sky"],KONF=["Sky","DAZN (Konferenz)"],DAZN=["DAZN"],PRIME=["Prime Video"],RTLDE=["RTL+","Sky"],RTL=["RTL+ (Auswahl)"];
-const DE=["Bayern","Leipzig","Stuttgart","Dortmund","Leverkusen","Hoffenheim","Freiburg"];
-const G=[];
-const add=(d,comp,label,list)=>list.forEach(([t,h,a,tv])=>G.push({d,comp,label,t,h,a,tv}));
-// Bundesliga
-add("2026-11-27","bl","11. Spieltag",[["20:30","Werder Bremen","Mönchengladbach",SKY]]);
-add("2026-11-28","bl","11. Spieltag",[["15:30","Mainz 05","Union Berlin",KONF],["15:30","Hamburger SV","Bayern München",KONF],["15:30","1. FC Köln","SV Elversberg",KONF],["15:30","SC Paderborn","Schalke 04",KONF],["18:30","VfB Stuttgart","Eintracht Frankfurt",SKY]]);
-add("2026-11-29","bl","11. Spieltag",[["15:30","SC Freiburg","RB Leipzig",DAZN],["17:30","Hoffenheim","FC Augsburg",DAZN],["19:30","Borussia Dortmund","Bayer Leverkusen",DAZN]]);
-add("2026-12-04","bl","12. Spieltag",[["20:30","Bayern München","SC Paderborn",SKY]]);
-add("2026-12-05","bl","12. Spieltag",[["15:30","Union Berlin","Hamburger SV",KONF],["15:30","FC Augsburg","1. FC Köln",KONF],["15:30","SC Freiburg","Hoffenheim",KONF],["15:30","Bayer Leverkusen","Mönchengladbach",KONF],["15:30","RB Leipzig","Mainz 05",KONF],["18:30","Eintracht Frankfurt","Werder Bremen",SKY]]);
-add("2026-12-06","bl","12. Spieltag",[["15:30","Schalke 04","Borussia Dortmund",DAZN],["17:30","SV Elversberg","VfB Stuttgart",DAZN]]);
-add("2026-12-11","bl","13. Spieltag",[["20:30","Hamburger SV","Schalke 04",SKY]]);
-add("2026-12-12","bl","13. Spieltag",[["15:30","SC Paderborn","SV Elversberg",KONF],["15:30","1. FC Köln","RB Leipzig",KONF],["15:30","VfB Stuttgart","Union Berlin",KONF],["15:30","Borussia Dortmund","FC Augsburg",KONF],["18:30","Mönchengladbach","Eintracht Frankfurt",SKY]]);
-add("2026-12-13","bl","13. Spieltag",[["15:30","Mainz 05","SC Freiburg",DAZN],["17:30","Hoffenheim","Bayern München",DAZN],["19:30","Werder Bremen","Bayer Leverkusen",DAZN]]);
-add("2026-12-18","bl","14. Spieltag",[["20:30","Bayern München","Werder Bremen",["Sky","SAT.1 / Joyn*"]]]);
-add("2026-12-19","bl","14. Spieltag",[["15:30","SV Elversberg","Hamburger SV",KONF],["15:30","Mainz 05","1. FC Köln",KONF],["15:30","FC Augsburg","SC Paderborn",KONF],["15:30","Bayer Leverkusen","Eintracht Frankfurt",KONF],["18:30","RB Leipzig","Borussia Dortmund",SKY]]);
-add("2026-12-20","bl","14. Spieltag",[["15:30","SC Freiburg","VfB Stuttgart",DAZN],["17:30","Union Berlin","Hoffenheim",DAZN],["19:30","Schalke 04","Mönchengladbach",DAZN]]);
-// DFB-Pokal
-const SKYP=["Sky"];
-add("2026-12-01","dfb","Achtelfinale",[["18:00","VfB Stuttgart","Dynamo Dresden",SKYP],["18:00","Holstein Kiel","1. FC Köln",SKYP],["20:45","Mönchengladbach","SV Darmstadt 98",SKYP],["20:45","Bayern München","Hertha BSC",["RTL","Sky"]]]);
-add("2026-12-02","dfb","Achtelfinale",[["18:00","1. FC Kaiserslautern","SC Freiburg",SKYP],["18:00","Bayer Leverkusen","RB Leipzig",["ZDF","Sky"]],["20:45","VfL Bochum","FC Augsburg",SKYP],["20:45","Eintracht Frankfurt","Borussia Dortmund",["ARD","Sky"]]]);
-// Champions League
-add("2026-12-08","cl","Ligaphase, 6. Spieltag",[["18:45","FC Villarreal","Sabah FK",DAZN],["18:45","Viking Stavanger","Feyenoord",DAZN],["21:00","SSC Neapel","Club Brügge",DAZN],["21:00","Manchester United","RB Leipzig",DAZN],["21:00","Bayern München","Slavia Prag",PRIME],["21:00","FC Barcelona","Manchester City",DAZN],["21:00","Aston Villa","Paris Saint-Germain",DAZN],["21:00","AS Rom","Sporting Lissabon",DAZN],["21:00","AEK Athen","Galatasaray",DAZN]]);
-add("2026-12-09","cl","Ligaphase, 6. Spieltag",[["18:45","Slovan Bratislava","Schachtar Donezk",DAZN],["18:45","Real Betis","Como 1907",DAZN],["21:00","VfB Stuttgart","OSC Lille",DAZN],["21:00","RC Lens","Bodø/Glimt",DAZN],["21:00","PSV Eindhoven","Atlético Madrid",DAZN],["21:00","FC Liverpool","FC Porto",DAZN],["21:00","LASK Linz","Fenerbahçe",DAZN],["21:00","Borussia Dortmund","Inter Mailand",DAZN],["21:00","FC Arsenal","Real Madrid",DAZN]]);
-// Europa League
-add("2026-12-10","el","Ligaphase, 6. Spieltag",[["18:45","RSC Anderlecht","Hoffenheim"],["18:45","Ararat-Armenia","N.E.C. Nijmegen"],["18:45","AZ Alkmaar","Sturm Graz"],["18:45","NK Celje","Olympiakos"],["18:45","Olympique Marseille","Celta Vigo"],["18:45","Omonia Nikosia","Celtic Glasgow"],["18:45","Jagiellonia Białystok","Crystal Palace"],["18:45","Stade Rennes","Dinamo Zagreb"],["18:45","Hapoel Be'er Sheva","Juventus Turin"],["21:00","Bayer Leverkusen","Beşiktaş"],["21:00","AFC Bournemouth","Viktoria Pilsen"],["21:00","Lech Posen","Ferencváros"],["21:00","Levski Sofia","Lillestrøm"],["21:00","Olympique Lyon","Union Saint-Gilloise"],["21:00","AC Mailand","Sunderland"],["21:00","Benfica Lissabon","OFI Kreta"],["21:00","Real Sociedad","Torreense"],["21:00","RB Salzburg","Sparta Prag"]]);
-// Conference League
-add("2026-12-10","ecl","Ligaphase, 5. Spieltag",[["16:30","Kairat Almaty","Universitatea Craiova"],["18:45","FC Kopenhagen","FC Lugano"],["18:45","Iberia Tiflis","Roter Stern Belgrad"],["18:45","FC Getafe","Inter Escaldes"],["18:45","KuPS Kuopio","CSKA Sofia"],["18:45","Lincoln Red Imps","FC Midtjylland"],["18:45","FK Riga","Atalanta Bergamo"],["18:45","SC Freiburg","Panathinaikos"],["18:45","SK Brann","SC Braga"],["18:45","Trabzonspor","FK Jablonec"],["21:00","Aarhus GF","FC Twente"],["21:00","Brighton & Hove Albion","AS Monaco"],["21:00","FC Thun","KAA Gent"],["21:00","Heart of Midlothian","Borac Banja Luka"],["21:00","Hajduk Split","FC Nordsjælland"],["21:00","Sint-Truiden","Ajax Amsterdam"],["21:00","KF Egnatia","Kauno Žalgiris"],["21:00","Mjällby AIF","Pafos FC"]]);
-add("2026-12-17","ecl","Ligaphase, 6. Spieltag",[["21:00","Ajax Amsterdam","FC Getafe"],["21:00","AS Monaco","Lincoln Red Imps"],["21:00","Atalanta Bergamo","Mjällby AIF"],["21:00","FC Lugano","Sint-Truiden"],["21:00","FC Midtjylland","Hajduk Split"],["21:00","FC Nordsjælland","KuPS Kuopio"],["21:00","FC Twente","Kairat Almaty"],["21:00","Borac Banja Luka","FK Riga"],["21:00","Roter Stern Belgrad","Trabzonspor"],["21:00","FK Jablonec","Iberia Tiflis"],["21:00","Kauno Žalgiris","SC Freiburg"],["21:00","Inter Escaldes","Aarhus GF"],["21:00","KAA Gent","SK Brann"],["21:00","Pafos FC","Heart of Midlothian"],["21:00","Panathinaikos","Brighton & Hove Albion"],["21:00","CSKA Sofia","FC Thun"],["21:00","SC Braga","KF Egnatia"],["21:00","Universitatea Craiova","FC Kopenhagen"]]);
-// Endergebnisse: Schlüssel "Datum|Heim" -> "2:1" (werden bei Updates im Chat nachgetragen)
-const RES={
-"2026-11-27|Werder Bremen":"3:3",
-"2026-11-28|Mainz 05":"2:1","2026-11-28|Hamburger SV":"0:0","2026-11-28|1. FC Köln":"5:0","2026-11-28|SC Paderborn":"8:1","2026-11-28|VfB Stuttgart":"2:2",
-"2026-11-29|SC Freiburg":"2:2","2026-11-29|Hoffenheim":"0:4","2026-11-29|Borussia Dortmund":"1:2",
-"2026-12-01|VfB Stuttgart":"2:1","2026-12-01|Holstein Kiel":"5:2","2026-12-01|Mönchengladbach":"1:2","2026-12-01|Bayern München":"6:1",
-"2026-12-02|1. FC Kaiserslautern":"1:2","2026-12-02|Bayer Leverkusen":"4:5 n.V.","2026-12-02|VfL Bochum":"1:2","2026-12-02|Eintracht Frankfurt":"5:2"};
-// Seh-Tipp vorab (nach Paarung/Brisanz, nicht nach Spielverlauf): Schlüssel "Datum|Heim" -> Grund
+/* ================= Konfiguration ================= */
+const C={
+ bl:{n:"Bundesliga",c:"var(--bl)",oldb:"bl1",espn:"ger.1"},
+ dfb:{n:"DFB-Pokal",c:"var(--dfb)",oldb:"dfb",espn:"ger.dfb_pokal"},
+ cl:{n:"Champions League",c:"var(--cl)",espn:"uefa.champions"},
+ el:{n:"Europa League",c:"var(--el)",espn:"uefa.europa"},
+ ecl:{n:"Conference League",c:"var(--ecl)",espn:"uefa.europa.conf"},
+ nl:{n:"Nations League",c:"var(--nl)",espn:"uefa.nations"}};
+const SEASON=2026;
+const SKY=["Sky"],KONF=["Sky","DAZN (Konferenz)"],DAZN=["DAZN"];
+// Sender-Ausnahmen: "Datum|Stichwort Heimteam"
+const TVX={"2026-12-18|bayern":["Sky","SAT.1 / Joyn"],"2027-01-08|dortmund":["Sky","SAT.1 / Joyn"],
+ "2026-12-01|bayern":["RTL","Sky"],"2026-12-02|leverkusen":["ZDF","Sky"],"2026-12-02|frankfurt":["ARD","Sky"],
+ "2026-12-08|bayern":["Prime Video"]};
+const FREE=/^(SAT\.1.*|RTL|Nitro|ARD|ZDF)$/;
+// Seh-Tipps: "Datum|Stichwort Heimteam"
 const PICK={
-"2026-11-27|Werder Bremen":"Traditionsduell unter Flutlicht",
-"2026-11-28|VfB Stuttgart":"Topspiel des Spieltags",
-"2026-11-28|Hamburger SV":"Bayern im Volkspark",
-"2026-11-29|Borussia Dortmund":"Spitzenduell zum Abschluss",
-"2026-12-05|Eintracht Frankfurt":"Topspiel des Spieltags",
-"2026-12-06|Schalke 04":"Revierderby",
-"2026-12-08|Manchester United":"Leipzig in Old Trafford",
-"2026-12-08|FC Barcelona":"Kracher der Ligaphase",
-"2026-12-09|VfB Stuttgart":"Deutsches Team, offenes Duell",
-"2026-12-09|Borussia Dortmund":"BVB gegen Inter",
-"2026-12-09|FC Arsenal":"Kracher der Ligaphase",
-"2026-12-10|Bayer Leverkusen":"Deutsches Team, Stimmung garantiert",
-"2026-12-11|Hamburger SV":"Nord-West-Traditionsduell",
-"2026-12-12|Mönchengladbach":"Topspiel des Spieltags",
-"2026-12-13|Hoffenheim":"Bayern zu Gast",
-"2026-12-01|Bayern München":"Gegen den Zweitliga-Spitzenreiter",
-"2026-12-02|Bayer Leverkusen":"Bundesliga-Duell im Pokal",
-"2026-12-02|Eintracht Frankfurt":"Neuauflage des Finales 2017",
-"2026-12-18|Bayern München":"Klassiker, auch im Free-TV",
-"2026-12-19|RB Leipzig":"Topspiel vor der Winterpause"};
-const look=(M,g)=>{for(const k in M){const [d,n]=k.split("|");if(d===g.d&&g.h.includes(n))return M[k]}return ""};
-const isDE=g=>DE.some(n=>(g.h+" "+g.a).includes(n));
-G.forEach(g=>{if(!g.tv)g.tv=isDE(g)?RTLDE:RTL});
-const FIRST="2026-11-27";let LAST=G.reduce((m,g)=>g.d>m?g.d:m,"");
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const todayStr=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Berlin"}).format(new Date());
+"2026-11-27|bremen":"Traditionsduell unter Flutlicht","2026-11-28|stuttgart":"Topspiel des Spieltags","2026-11-28|hamburg":"Bayern im Volkspark",
+"2026-11-29|dortmund":"Spitzenduell zum Abschluss","2026-12-01|bayern":"Gegen den Zweitliga-Spitzenreiter","2026-12-02|leverkusen":"Bundesliga-Duell im Pokal",
+"2026-12-02|frankfurt":"Neuauflage des Finales 2017","2026-12-05|frankfurt":"Topspiel des Spieltags","2026-12-06|schalke":"Revierderby",
+"2026-12-08|manchester united":"Leipzig in Old Trafford","2026-12-08|barcelona":"Kracher der Ligaphase","2026-12-09|stuttgart":"Deutsches Team, offenes Duell",
+"2026-12-09|dortmund":"BVB gegen Inter","2026-12-09|arsenal":"Kracher der Ligaphase","2026-12-10|leverkusen":"Deutsches Team, Stimmung garantiert",
+"2026-12-11|hamburg":"Nord-West-Traditionsduell","2026-12-12|gladbach":"Topspiel des Spieltags","2026-12-13|hoffenheim":"Bayern zu Gast",
+"2026-12-18|bayern":"Klassiker, auch im Free-TV","2026-12-19|leipzig":"Topspiel vor der Winterpause"};
+const DE_TEAMS=["bayern","dortmund","leverkusen","leipzig","stuttgart","frankfurt","hoffenheim","freiburg","mainz","bremen","wolfsburg","gladbach","union berlin","augsburg","koln","cologne","hamburg","schalke","heidenheim"];
+// ESPN-Namen eindeutschen
+const TR={"Bayern Munich":"Bayern München","Internazionale":"Inter Mailand","AC Milan":"AC Mailand","Napoli":"SSC Neapel","Juventus":"Juventus Turin","AS Roma":"AS Rom",
+"Sporting CP":"Sporting Lissabon","Benfica":"Benfica Lissabon","F.C. København":"FC Kopenhagen","FC Copenhagen":"FC Kopenhagen","Red Star Belgrade":"Roter Stern Belgrad",
+"Olympiacos":"Olympiakos","Shakhtar Donetsk":"Schachtar Donezk","Slavia Prague":"Slavia Prag","Sparta Prague":"Sparta Prag","Club Brugge":"Club Brügge","Lyon":"Olympique Lyon",
+"Marseille":"Olympique Marseille","Celtic":"Celtic Glasgow","Lech Poznan":"Lech Posen","Barcelona":"FC Barcelona","Arsenal":"FC Arsenal","Liverpool":"FC Liverpool",
+"FC Cologne":"1. FC Köln","Cologne":"1. FC Köln","Borussia Monchengladbach":"Mönchengladbach","Mainz":"Mainz 05","Germany":"Deutschland","Netherlands":"Niederlande",
+"Spain":"Spanien","France":"Frankreich","Italy":"Italien","England":"England","Austria":"Österreich","Switzerland":"Schweiz","Belgium":"Belgien"};
+
+/* ================= Hinterlegter Spielplan (Notfall-Fallback) ================= */
+const SEED=[];
+const seed=(d,comp,label,list)=>list.forEach(([t,h,a])=>SEED.push({comp,label,ko:Date.parse(d+"T"+t+":00+01:00"),h,a}));
+seed("2026-12-11","bl","13. Spieltag",[["20:30","Hamburger SV","Schalke 04"]]);
+seed("2026-12-12","bl","13. Spieltag",[["15:30","SC Paderborn","SV Elversberg"],["15:30","1. FC Köln","RB Leipzig"],["15:30","VfB Stuttgart","Union Berlin"],["15:30","Borussia Dortmund","FC Augsburg"],["18:30","Mönchengladbach","Eintracht Frankfurt"]]);
+seed("2026-12-13","bl","13. Spieltag",[["15:30","Mainz 05","SC Freiburg"],["17:30","Hoffenheim","Bayern München"],["19:30","Werder Bremen","Bayer Leverkusen"]]);
+seed("2026-12-18","bl","14. Spieltag",[["20:30","Bayern München","Werder Bremen"]]);
+seed("2026-12-19","bl","14. Spieltag",[["15:30","SV Elversberg","Hamburger SV"],["15:30","Mainz 05","1. FC Köln"],["15:30","FC Augsburg","SC Paderborn"],["15:30","Bayer Leverkusen","Eintracht Frankfurt"],["18:30","RB Leipzig","Borussia Dortmund"]]);
+seed("2026-12-20","bl","14. Spieltag",[["15:30","SC Freiburg","VfB Stuttgart"],["17:30","Union Berlin","Hoffenheim"],["19:30","Schalke 04","Mönchengladbach"]]);
+seed("2026-12-17","ecl","Ligaphase, 6. Spieltag",[["21:00","Ajax Amsterdam","FC Getafe"],["21:00","AS Monaco","Lincoln Red Imps"],["21:00","Atalanta Bergamo","Mjällby AIF"],["21:00","FC Lugano","Sint-Truiden"],["21:00","FC Midtjylland","Hajduk Split"],["21:00","FC Nordsjælland","KuPS Kuopio"],["21:00","FC Twente","Kairat Almaty"],["21:00","Borac Banja Luka","FK Riga"],["21:00","Roter Stern Belgrad","Trabzonspor"],["21:00","FK Jablonec","Iberia Tiflis"],["21:00","Kauno Žalgiris","SC Freiburg"],["21:00","Inter Escaldes","Aarhus GF"],["21:00","KAA Gent","SK Brann"],["21:00","Pafos FC","Heart of Midlothian"],["21:00","Panathinaikos","Brighton & Hove Albion"],["21:00","CSKA Sofia","FC Thun"],["21:00","SC Braga","KF Egnatia"],["21:00","Universitatea Craiova","FC Kopenhagen"]]);
+
+/* ================= Hilfsfunktionen ================= */
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ß/g,"ss").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+const fD=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Berlin",year:"numeric",month:"2-digit",day:"2-digit"});
+const fT=new Intl.DateTimeFormat("de-DE",{timeZone:"Europe/Berlin",hour:"2-digit",minute:"2-digit"});
+const bDate=ms=>fD.format(new Date(ms)), bTime=ms=>fT.format(new Date(ms));
+const todayStr=()=>bDate(Date.now());
 const shift=(d,n)=>{const x=new Date(d+"T12:00:00Z");x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
-const fmt=(d,o)=>new Intl.DateTimeFormat("de-DE",Object.assign({timeZone:"UTC"},o)).format(new Date(d+"T12:00:00Z"));
-const ko=g=>new Date(g.d+"T"+g.t+":00+01:00").getTime();
-let on={bl:1,dfb:1,cl:1,el:1,ecl:1,nl:1};
-try{const s=JSON.parse(localStorage.getItem("fb-filter")||"null");if(s)on=Object.assign(on,s)}catch(e){}
-let day=todayStr(),showRes=false;
-const resBtn=document.getElementById("res");
-resBtn.addEventListener("click",()=>{showRes=!showRes;resBtn.setAttribute("aria-pressed",String(showRes));resBtn.textContent="Ergebnisse: "+(showRes?"an":"aus");render()});
-const resUrl=g=>"https://www.google.com/search?q="+encodeURIComponent(`${g.h} ${g.a} ${fmt(g.d,{day:"2-digit",month:"2-digit",year:"numeric"})} Ergebnis`);
-const chips=document.getElementById("chips"),list=document.getElementById("list");
-function drawChips(){chips.innerHTML=Object.entries(C).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${on[k]?"true":"false"}" style="--c:${v.c}"><i></i>${v.n}</button>`).join("")}
-chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const k=b.dataset.k;on[k]=on[k]?0:1;try{localStorage.setItem("fb-filter",JSON.stringify(on))}catch(e){}drawChips();render()});
-function nextDay(from){const g=G.filter(x=>on[x.comp]&&x.d>from).sort((a,b)=>ko(a)-ko(b))[0];return g}
-function render(){
-  const t=todayStr();
-  document.getElementById("title").textContent=day===t?"Fußball heute":day===shift(t,1)?"Fußball morgen":day===shift(t,-1)?"Fußball gestern":"Fußball am "+fmt(day,{day:"numeric",month:"numeric"});
-  document.getElementById("date").textContent=fmt(day,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
-  document.getElementById("prev").disabled=day<=FIRST;document.getElementById("next").disabled=day>=LAST;
-  const now=Date.now();
-  const games=G.filter(g=>g.d===day&&on[g.comp]).sort((a,b)=>ko(a)-ko(b));
-  let html="";
-  for(const k of Object.keys(C)){
-    const gs=games.filter(g=>g.comp===k);if(!gs.length)continue;
-    html+=`<section class="comp" style="--c:${C[k].c}"><h2><i></i>${C[k].n} <small>${esc(gs[0].label)}</small></h2>`+gs.map(g=>{
-      const s=ko(g),live=now>=s&&now<s+115*60000,done=now>=s+115*60000;
-      const st=live?'<span class="st live">läuft</span>':done?'<span class="st">beendet</span>':"";
-      const de=(g.comp!=="bl"&&isDE(g))?'<span class="de">DE</span>':"";
-      return `<div class="row${done?" done":""}"><div class="t">${esc(g.t)}${st}</div><div class="m">${esc(g.h)}<span>–</span>${esc(g.a)}${de}<br>${look(PICK,g)?`<span class="pk full">▶ Ganz schauen</span><span class="why">${esc(look(PICK,g))}</span>`:`<span class="pk">Highlights reichen</span>`}${showRes&&(g.res||look(RES,g))?`<br><span class="score">${esc(g.res||look(RES,g))}</span>`:showRes&&now>=s?`<br><a class="res" href="${esc(resUrl(g))}" target="_blank" rel="noopener">${live?"Zwischenstand":"Ergebnis"} ansehen ↗</a>`:""}</div><div class="tv">${g.tv.map(x=>`<b class="${/^(SAT\.1.*|RTL|Nitro|ARD|ZDF)$/.test(x)?"free":""}">${esc(x)}</b>`).join("")}</div></div>`}).join("")+`</section>`;
-  }
-  if(!html){
-    const n=nextDay(day);
-    let msg;
-    if(n)msg=`Als Nächstes: ${fmt(n.d,{weekday:"long",day:"numeric",month:"numeric"})}, ${esc(n.t)} Uhr – ${esc(n.h)} gegen ${esc(n.a)} (${C[n.comp].n}).`;
-    else msg="In den gewählten Wettbewerben sind keine weiteren Termine hinterlegt.";
-    const nl=on.nl&&!Object.keys(C).filter(k=>k!=="nl").some(k=>on[k])?" Nations League pausiert bis März 2027.":"";
-    html=`<div class="empty"><strong>Keine Spiele an diesem Tag</strong>${msg}${nl}${n?`<br><button id="jump" data-d="${n.d}">Zum nächsten Spieltag</button>`:""}</div>`;
-  }
-  if(games.some(g=>g.tv.some(x=>x.includes("*"))))html+=`<p style="color:var(--mut);font-size:14px;margin:-16px 0 24px">* zusätzlich live im Free-TV</p>`;
-  list.innerHTML=html;
-}
-list.addEventListener("click",e=>{const b=e.target.closest("#jump");if(b){day=b.dataset.d;render()}});
-document.getElementById("prev").addEventListener("click",()=>{day=shift(day,-1);render()});
-document.getElementById("next").addEventListener("click",()=>{day=shift(day,1);render()});
-document.getElementById("today").addEventListener("click",()=>{day=todayStr();render()});
-// ---- Live-Daten (OpenLigaDB) ----
-const TVX={"2026-12-18|Bayern":["Sky","SAT.1 / Joyn*"],"2027-01-08|Dortmund":["Sky","SAT.1 / Joyn*"],
-"2026-12-01|Bayern":["RTL","Sky"],"2026-12-02|Leverkusen":["ZDF","Sky"],"2026-12-02|Frankfurt":["ARD","Sky"]};
-function tvBL(d,t){const w=new Date(d+"T12:00:00Z").getUTCDay();
-  if(w===5)return SKY;if(w===6)return t<"17:00"?KONF:SKY;if(w===0)return DAZN;return ["Sky / DAZN"]}
-function score(m){const r=(m.matchResults||[]).slice().sort((a,b)=>a.resultTypeID-b.resultTypeID);
-  if(m.matchIsFinished&&r.length){const f=r[r.length-1],n=f.resultName||"";
-    return `${f.pointsTeam1}:${f.pointsTeam2}${/Elfmeter/i.test(n)?" i.E.":/Verl/i.test(n)?" n.V.":""}`}
-  const gl=m.goals||[];if(!m.matchIsFinished&&gl.length){const l=gl[gl.length-1];return `läuft · ${l.scoreTeam1}:${l.scoreTeam2}`}
-  return ""}
-function mapM(m,comp){const d=m.matchDateTime.slice(0,10),t=m.matchDateTime.slice(11,16),g={d,comp,label:m.group?.groupName||"",t,h:m.team1.teamName,a:m.team2.teamName};
-  g.tv=look(TVX,g)||(comp==="bl"?tvBL(d,t):["Sky"]);g.res=score(m);return g}
-async function getJ(u){const k="fb-cache:"+u;
-  try{const c=JSON.parse(localStorage.getItem(k)||"null");if(c&&Date.now()-c.t<3*60000)return c.v}catch(e){}
-  const r=await fetch(u);if(!r.ok)throw new Error(r.status);const v=await r.json();
-  try{localStorage.setItem(k,JSON.stringify({t:Date.now(),v}))}catch(e){}return v}
-const rs=document.getElementById("rs");
-async function load(){
+const fmtDay=(d,o)=>new Intl.DateTimeFormat("de-DE",Object.assign({timeZone:"UTC"},o)).format(new Date(d+"T12:00:00Z"));
+const wday=d=>new Date(d+"T12:00:00Z").getUTCDay();
+const keyLook=(M,m)=>{const d=bDate(m.ko),h=norm(m.h);for(const k in M){const i=k.indexOf("|");if(k.slice(0,i)===d&&h.includes(k.slice(i+1)))return M[k]}return null};
+const isDE=m=>{const s=norm(m.h+" "+m.a);return DE_TEAMS.some(t=>s.includes(t))};
+const httpsOnly=u=>/^https:\/\//.test(u||"")?u:"";
+const STOP=new Set(["fc","sc","sv","vfb","vfl","tsg","fsv","1","borussia","bayer","04","05","07","1899","1848","de","cf","ac","as","afc","rb","rc","ssc","club","cd","ud","sk","fk","nk","and","hove","albion"]);
+const ALIAS={cologne:"koln",munich:"munchen",monchengladbach:"gladbach",hamburger:"hamburg",kobenhavn:"kopenhagen",copenhagen:"kopenhagen"};
+const toks=s=>norm(s).split(" ").filter(w=>w&&!STOP.has(w)).map(w=>ALIAS[w]||w);
+const sameTeam=(a,b)=>{const A=toks(a),B=toks(b);return A.some(x=>B.some(y=>x===y||(x.length>=4&&y.length>=4&&(x.startsWith(y)||y.startsWith(x)))))};
+
+/* ================= Netzwerk: Timeout, Retry, Cache, Stale-Fallback ================= */
+const mem=new Map();
+async function getJSON(url,ttl){
+ const k="fb2:"+url,now=Date.now();
+ const hit=mem.get(k);if(hit&&now-hit.t<ttl)return {v:hit.v,stale:false};
+ let cached=null;try{cached=JSON.parse(localStorage.getItem(k)||"null")}catch(e){}
+ if(cached&&now-cached.t<ttl){mem.set(k,cached);return {v:cached.v,stale:false}}
+ let lastErr;
+ for(let i=0;i<2;i++){
+  const ac=new AbortController(),to=setTimeout(()=>ac.abort(),9000);
   try{
-    const [bl,dfb]=await Promise.all([getJ("https://api.openligadb.de/getmatchdata/bl1/2026"),getJ("https://api.openligadb.de/getmatchdata/dfb/2026")]);
-    if(!Array.isArray(bl)||!bl.length)throw new Error("leer");
-    for(let i=G.length-1;i>=0;i--)if(G[i].comp==="bl"||G[i].comp==="dfb")G.splice(i,1);
-    bl.forEach(m=>G.push(mapM(m,"bl")));(dfb||[]).forEach(m=>G.push(mapM(m,"dfb")));
-    LAST=G.reduce((m,g)=>g.d>m?g.d:m,"");
-    rs.textContent="● Live-Daten aktuell, Stand "+new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})+" Uhr";
-  }catch(e){rs.textContent="○ Live-Daten gerade nicht erreichbar – gespeicherter Spielplan wird angezeigt."}
-  render();
+   const r=await fetch(url,{signal:ac.signal,cache:"no-store"});
+   if(!r.ok)throw new Error("HTTP "+r.status);
+   const v=await r.json();const e={t:Date.now(),v};mem.set(k,e);
+   try{localStorage.setItem(k,JSON.stringify(e))}catch(_){}
+   return {v,stale:false};
+  }catch(e){lastErr=e}finally{clearTimeout(to)}
+  await new Promise(r=>setTimeout(r,800));
+ }
+ if(cached)return {v:cached.v,stale:true,t:cached.t};
+ throw lastErr||new Error("Netzwerk");
 }
-const tick=setInterval(()=>render(),60000);
-const reload=setInterval(()=>load(),3*60000);
-drawChips();render();load();
+
+/* ================= Datenmodell ================= */
+// Spiel: {comp,label,ko,h,a,hl,al,state:"pre"|"in"|"post",sh,sa,note,clock,src}
+let OLDB={bl:null,dfb:null};        // Arrays nach erfolgreichem Laden
+const ESPN={};                       // "comp|YYYYMMDD" -> Array
+const SRC={};                        // Statusanzeige je Quelle
+
+function fromOLDB(m,comp){
+ const ko=Date.parse(m.matchDateTimeUTC||"")||Date.parse(m.matchDateTime+"+01:00");
+ const g={comp,label:m.group?.groupName||"",ko,h:m.team1?.teamName||"?",a:m.team2?.teamName||"?",hl:httpsOnly(m.team1?.teamIconUrl),al:httpsOnly(m.team2?.teamIconUrl),state:"pre",src:"oldb"};
+ const rs=(m.matchResults||[]).slice().sort((x,y)=>x.resultTypeID-y.resultTypeID);
+ if(m.matchIsFinished&&rs.length){const f=rs[rs.length-1],n=f.resultName||"";
+  g.state="post";g.sh=f.pointsTeam1;g.sa=f.pointsTeam2;g.note=/elfmeter/i.test(n)?"i.E.":/verl/i.test(n)?"n.V.":"";}
+ else if(Date.now()>=ko){const gl=m.goals||[];g.state=Date.now()>ko+150*60000?"post":"in";
+  if(gl.length){const l=gl[gl.length-1];g.sh=l.scoreTeam1;g.sa=l.scoreTeam2}else{g.sh=0;g.sa=0}
+  g.unsure=true}
+ return g}
+function fromESPN(e,comp){
+ const c=e.competitions?.[0]||{},cs=c.competitors||[];
+ const H=cs.find(x=>x.homeAway==="home")||cs[0]||{},A=cs.find(x=>x.homeAway==="away")||cs[1]||{};
+ const st=e.status?.type||{},det=(st.detail||st.shortDetail||"")+"";
+ const name=t=>{const n=t?.team?.displayName||t?.team?.name||"?";return TR[n]||n};
+ const g={comp,label:"",ko:Date.parse(e.date),h:name(H),a:name(A),hl:httpsOnly(H.team?.logo),al:httpsOnly(A.team?.logo),src:"espn",
+  state:st.state==="post"?"post":st.state==="in"?"in":"pre"};
+ if(st.state==="post"&&!st.completed&&/postp|canc|abd|susp|verschoben/i.test(det+" "+(st.name||""))){g.state="off";g.note="abgesagt/verschoben"}
+ if(g.state!=="pre"&&g.state!=="off"){g.sh=+H.score;g.sa=+A.score;
+  if(/pen/i.test(det)){g.note="i.E."+(H.shootoutScore!=null&&A.shootoutScore!=null?` (${H.shootoutScore}:${A.shootoutScore})`:"")}
+  else if(/aet|extra/i.test(det))g.note="n.V.";
+  if(g.state==="in")g.clock=e.status?.displayClock||st.shortDetail||""}
+ const lab=(c.notes||[]).map(n=>n.headline).filter(Boolean)[0]||e.season?.slug||"";
+ g.label=lab&&!/^\d/.test(lab)?lab.replace(/-/g," "):"";
+ return g}
+function fromSeed(s){return Object.assign({state:"pre",src:"seed"},s)}
+
+function tvFor(m){
+ const x=keyLook(TVX,m);if(x)return x;
+ const d=bDate(m.ko),t=bTime(m.ko),w=wday(d);
+ if(m.comp==="bl"){if(w===5)return SKY;if(w===6)return t<"17:00"?KONF:SKY;if(w===0)return DAZN;return ["Sky / DAZN"]}
+ if(m.comp==="dfb")return SKY;
+ if(m.comp==="cl")return DAZN;
+ if(m.comp==="el"||m.comp==="ecl")return isDE(m)?["RTL+","Sky"]:["RTL+ (Auswahl)"];
+ if(m.comp==="nl")return norm(m.h+" "+m.a).includes("deutschland")?["Free-TV (ARD/ZDF/RTL)"]:["DAZN (Auswahl)"];
+ return []}
+
+/* Spiele eines Tages zusammenstellen, inkl. Quer-Abgleich der Ergebnisse */
+function gamesFor(day){
+ const out=[];
+ for(const comp of Object.keys(C)){
+  const ek=comp+"|"+day.replace(/-/g,"");
+  const esp=ESPN[ek]||null;
+  let list;
+  if(C[comp].oldb&&OLDB[comp]){
+   list=OLDB[comp].filter(m=>bDate(m.ko)===day).map(m=>Object.assign({},m));
+   // Fehlendes/unsicheres Ergebnis aus ESPN ergänzen
+   if(esp)for(const m of list){
+    if(m.state==="post"&&!m.unsure)continue;
+    if(Date.now()<m.ko)continue;
+    const e=esp.find(x=>sameTeam(x.h,m.h)&&sameTeam(x.a,m.a));
+    if(e&&e.state!=="pre"){m.state=e.state;m.sh=e.sh;m.sa=e.sa;m.note=e.note;m.clock=e.clock;m.unsure=false;m.src="oldb+espn"}
+   }
+   if(!list.length&&esp)list=esp.slice();
+  }else if(esp){list=esp.slice()}
+  else{list=SEED.filter(s=>s.comp===comp&&bDate(s.ko)===day).map(fromSeed)}
+  // Label-Fallback aus Seed
+  for(const m of list){if(!m.label){const s=SEED.find(x=>x.comp===comp&&Math.abs(x.ko-m.ko)<36e5);if(s)m.label=s.label}m.tv=tvFor(m)}
+  out.push(...list);
+ }
+ return out.sort((a,b)=>a.ko-b.ko||a.h.localeCompare(b.h));
+}
+
+/* ================= Laden ================= */
+let busy=0;
+async function loadOLDB(){
+ await Promise.all(["bl","dfb"].map(async comp=>{
+  try{
+   const r=await getJSON(`https://api.openligadb.de/getmatchdata/${C[comp].oldb}/${SEASON}`,2*60000);
+   if(!Array.isArray(r.v))throw new Error("Format");
+   OLDB[comp]=r.v.map(m=>fromOLDB(m,comp)).filter(m=>!isNaN(m.ko));
+   SRC[comp]={ok:true,stale:r.stale,t:r.t};
+  }catch(e){SRC[comp]={ok:false,err:String(e.message||e)}}
+ }));
+}
+async function loadESPN(day){
+ const ds=day.replace(/-/g,""),isToday=day===todayStr(),past=day<todayStr();
+ const ttl=isToday?60000:past?6*3600000:30*60000;
+ await Promise.all(Object.keys(C).map(async comp=>{
+  try{
+   const r=await getJSON(`https://site.api.espn.com/apis/site/v2/sports/soccer/${C[comp].espn}/scoreboard?dates=${ds}&limit=100`,ttl);
+   const ev=Array.isArray(r.v?.events)?r.v.events:[];
+   ESPN[comp+"|"+ds]=ev.map(e=>fromESPN(e,comp)).filter(m=>!isNaN(m.ko)&&bDate(m.ko)===day);
+   SRC["espn-"+comp]={ok:true,stale:r.stale};
+  }catch(e){SRC["espn-"+comp]={ok:false}}
+ }));
+}
+async function load(){
+ busy++;
+ const d=day;
+ await Promise.all([loadOLDB(),loadESPN(d)]);
+ busy--;lastLoad=Date.now();render();
+}
+
+/* ================= Darstellung ================= */
+let day=todayStr(),showRes=false,lastLoad=0;
+let on={bl:1,dfb:1,cl:1,el:1,ecl:1,nl:1};
+try{const s=JSON.parse(localStorage.getItem("fb-filter")||"null");if(s)for(const k in on)if(k in s)on[k]=s[k]?1:0}catch(e){}
+const $=id=>document.getElementById(id);
+const chips=$("chips"),list=$("list"),status=$("status");
+
+function drawChips(){
+ chips.innerHTML=`<button class="pill today" id="today">Heute</button><button class="pill res" id="res" aria-pressed="${showRes}">${showRes?"Ergebnisse an":"Ergebnisse aus"}</button>`+
+ Object.entries(C).map(([k,v])=>`<button class="pill" data-k="${k}" aria-pressed="${on[k]?"true":"false"}" style="--c:${v.c}"><i></i>${v.n}</button>`).join("")}
+
+function teamRow(name,logo,score,win){
+ const img=logo?`<img src="${esc(logo)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'ph'}))">`:`<i class="ph"></i>`;
+ return `<div class="tm${win?" win":""}">${img}<span>${esc(name)}</span>${score!==""?`<b>${esc(score)}</b>`:""}</div>`}
+
+function matchHTML(m){
+ const now=Date.now(),started=now>=m.ko;
+ const ended=m.state==="post"||(m.state!=="in"&&now>m.ko+150*60000);
+ let st="";
+ if(m.state==="off")st=`<span class="st">abgesagt</span>`;
+ else if(m.state==="in"||(started&&!ended))st=`<span class="st live">läuft${showRes&&m.clock?" · "+esc(m.clock):""}</span>`;
+ else if(ended)st=`<span class="st">beendet</span>`;
+ const hasScore=m.state!=="pre"&&m.state!=="off"&&m.sh!=null&&!isNaN(m.sh);
+ const show=showRes&&hasScore;
+ const hs=show?m.sh:"",as=show?m.sa:"";
+ const hw=show&&m.state==="post"&&m.sh>m.sa,aw=show&&m.state==="post"&&m.sa>m.sh;
+ let note="";
+ if(showRes){
+  if(show&&m.note)note=`<div class="note">${esc(m.note)}</div>`;
+  else if(show&&m.unsure)note=`<div class="note">${m.state==="in"?"Zwischenstand laut Torliste":"vorläufig – Endergebnis noch nicht bestätigt"}</div>`;
+  else if(!hasScore&&started&&m.state!=="off"){
+   const q=encodeURIComponent(`${m.h} ${m.a} ${fmtDay(bDate(m.ko),{day:"2-digit",month:"2-digit",year:"numeric"})} Ergebnis`);
+   note=`<div class="note">${ended?"Ergebnis noch nicht gemeldet":"Noch kein Spielstand gemeldet"} · <a href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">nachsehen ↗</a></div>`}
+ }
+ const pk=keyLook(PICK,m);
+ const de=m.comp!=="bl"&&m.comp!=="nl"&&isDE(m)?`<span class="de">DE</span>`:"";
+ return `<div class="m${ended?" done":""}"><div class="t">${esc(bTime(m.ko))}${st}</div>
+ <div class="teams">${teamRow(m.h,m.hl,hs,hw)}${teamRow(m.a,m.al,as,aw)}</div>${note}
+ <div class="meta">${(m.tv||[]).map(x=>`<span class="tv${FREE.test(x)?" free":""}">${esc(x)}</span>`).join("")}
+ ${pk?`<span class="pk full">▶ Ganz schauen</span><span class="why">${esc(pk)}</span>`:`<span class="pk">Highlights reichen</span>`}${de}</div></div>`}
+
+function renderStatus(){
+ const parts=[];
+ const one=(label,keys)=>{const s=keys.map(k=>SRC[k]).filter(Boolean);if(!s.length)return;
+  const ok=s.some(x=>x.ok&&!x.stale),stale=!ok&&s.some(x=>x.ok&&x.stale);
+  parts.push(`<span class="${ok?"":stale?"warn":"err"}">${label}${ok?"":stale?" (zwischengespeichert)":" nicht erreichbar"}</span>`)};
+ one("Bundesliga",["bl","espn-bl"]);one("DFB-Pokal",["dfb","espn-dfb"]);one("Europapokale",["espn-cl","espn-el","espn-ecl"]);
+ const t=lastLoad?new Date(lastLoad).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}):"";
+ status.innerHTML=parts.join("")+(t?`<span style="--c:transparent">Stand ${t} Uhr</span>`:"");
+}
+
+function nextGame(from){
+ const pool=[];for(const c in OLDB)if(OLDB[c]&&on[c])pool.push(...OLDB[c]);
+ SEED.forEach(s=>{if(on[s.comp])pool.push(s)});
+ return pool.filter(m=>bDate(m.ko)>from).sort((a,b)=>a.ko-b.ko)[0]}
+
+function render(){
+ const t=todayStr();
+ $("title").textContent=day===t?"Fußball heute":day===shift(t,1)?"Fußball morgen":day===shift(t,-1)?"Fußball gestern":"Fußball am "+fmtDay(day,{day:"numeric",month:"numeric"});
+ $("date").textContent=fmtDay(day,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ drawChips();renderStatus();
+ const games=gamesFor(day).filter(m=>on[m.comp]);
+ let html="";
+ for(const k of Object.keys(C)){
+  const gs=games.filter(m=>m.comp===k);if(!gs.length)continue;
+  const lab=gs.find(m=>m.label)?.label||"";
+  html+=`<section class="comp" style="--c:${C[k].c}"><h2>${C[k].n}${lab?` <small>${esc(lab)}</small>`:""}</h2><div class="card">${gs.map(matchHTML).join("")}</div></section>`;
+ }
+ if(!html){
+  if(busy&&!lastLoad){list.innerHTML=`<p class="loading">Lade Spiele …</p>`;return}
+  const n=nextGame(day);
+  html=`<div class="empty"><strong>Keine Spiele an diesem Tag</strong>${n?`Als Nächstes: ${esc(fmtDay(bDate(n.ko),{weekday:"long",day:"numeric",month:"numeric"}))}, ${esc(bTime(n.ko))} Uhr – ${esc(n.h)} gegen ${esc(n.a)} (${C[n.comp].n}).<br><button id="jump" data-d="${bDate(n.ko)}">Zum nächsten Spieltag</button>`:"In den gewählten Wettbewerben ist gerade nichts angesetzt."}</div>`;
+ }
+ list.innerHTML=html;
+}
+
+/* ================= Ereignisse ================= */
+chips.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.id==="today"){day=todayStr();render();load();return}
+ if(b.id==="res"){showRes=!showRes;render();return}
+ const k=b.dataset.k;if(!k)return;on[k]=on[k]?0:1;
+ try{localStorage.setItem("fb-filter",JSON.stringify(on))}catch(_){}render()});
+list.addEventListener("click",e=>{const b=e.target.closest("#jump");if(b){day=b.dataset.d;render();load()}});
+$("prev").addEventListener("click",()=>{day=shift(day,-1);render();load()});
+$("next").addEventListener("click",()=>{day=shift(day,1);render();load()});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(day<todayStr()&&Date.now()-lastLoad>30*60000)day=todayStr();load()}});
+const ticker=setInterval(()=>{
+ const live=gamesFor(day).some(m=>m.state==="in"||(Date.now()>=m.ko&&Date.now()<m.ko+150*60000));
+ if(document.visibilityState!=="visible")return;
+ if(live||Date.now()-lastLoad>5*60000)load();else render();
+},60000);
+render();load();
 }
 </script>
 </body>
