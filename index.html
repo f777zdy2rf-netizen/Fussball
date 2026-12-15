@@ -69,7 +69,7 @@ main{padding:16px max(4vw,14px) calc(40px + env(safe-area-inset-bottom))}
 .pk{font:600 12.5px Barlow,sans-serif;padding:3px 9px;border-radius:999px;white-space:nowrap;color:var(--mut);border:1px solid var(--line)}
 .pk.full{color:#fff;background:var(--pitch);border-color:var(--pitch)}
 .why{font-size:13px;color:var(--mut)}
-.de{font:700 11px Barlow;color:var(--mut);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.flag{flex:none;width:20px;height:13px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.18);display:block}
 .note{grid-column:2;font-size:13px;color:var(--mut);margin-top:4px}
 .note a{color:var(--live);font-weight:600}
 .done .t{opacity:.55}
@@ -161,6 +161,8 @@ const shift=(d,n)=>{const x=new Date(d+"T12:00:00Z");x.setUTCDate(x.getUTCDate()
 const fmtDay=(d,o)=>new Intl.DateTimeFormat("de-DE",Object.assign({timeZone:"UTC"},o)).format(new Date(d+"T12:00:00Z"));
 const wday=d=>new Date(d+"T12:00:00Z").getUTCDay();
 const keyLook=(M,m)=>{const d=bDate(m.ko),h=norm(m.h);for(const k in M){const i=k.indexOf("|");if(k.slice(0,i)===d&&h.includes(k.slice(i+1)))return M[k]}return null};
+const isDEteam=n=>{const s=norm(n);return DE_TEAMS.some(t=>s.includes(t))||s==="deutschland"||s==="germany"};
+const FLAG=`<svg class="flag" viewBox="0 0 5 3" role="img" aria-label="deutsches Team"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#dd0000"/><rect y="2" width="5" height="1" fill="#ffce00"/></svg>`;
 const isDE=m=>{const s=norm(m.h+" "+m.a);return DE_TEAMS.some(t=>s.includes(t))};
 const httpsOnly=u=>/^https:\/\//.test(u||"")?u:"";
 const STOP=new Set(["fc","sc","sv","vfb","vfl","tsg","fsv","1","borussia","bayer","04","05","07","1899","1848","de","cf","ac","as","afc","rb","rc","ssc","club","cd","ud","sk","fk","nk","and","hove","albion"]);
@@ -302,9 +304,9 @@ function drawChips(){
  chips.innerHTML=`<button class="pill today" id="today">Heute</button><button class="pill res" id="res" aria-pressed="${showRes}">${showRes?"Ergebnisse an":"Ergebnisse aus"}</button>`+
  Object.entries(C).map(([k,v])=>`<button class="pill" data-k="${k}" aria-pressed="${on[k]?"true":"false"}" style="--c:${v.c}"><i></i>${v.n}</button>`).join("")}
 
-function teamRow(name,logo,score,win){
+function teamRow(name,logo,score,win,flag){
  const img=logo?`<img src="${esc(logo)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'ph'}))">`:`<i class="ph"></i>`;
- return `<div class="tm${win?" win":""}">${img}<span>${esc(name)}</span>${score!==""?`<b>${esc(score)}</b>`:""}</div>`}
+ return `<div class="tm${win?" win":""}">${img}<span>${esc(name)}</span>${flag?FLAG:""}${score!==""?`<b>${esc(score)}</b>`:""}</div>`}
 
 function matchHTML(m){
  const now=Date.now(),started=now>=m.ko;
@@ -326,11 +328,11 @@ function matchHTML(m){
    note=`<div class="note">${ended?"Ergebnis noch nicht gemeldet":"Noch kein Spielstand gemeldet"} · <a href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">nachsehen ↗</a></div>`}
  }
  const pk=keyLook(PICK,m);
- const de=m.comp!=="bl"&&m.comp!=="nl"&&isDE(m)?`<span class="de">DE</span>`:"";
+ const intl=m.comp!=="bl"&&m.comp!=="dfb";
  return `<div class="m${ended?" done":""}"><div class="t">${esc(bTime(m.ko))}${st}</div>
- <div class="teams">${teamRow(m.h,m.hl,hs,hw)}${teamRow(m.a,m.al,as,aw)}</div>${note}
+ <div class="teams">${teamRow(m.h,m.hl,hs,hw,intl&&isDEteam(m.h))}${teamRow(m.a,m.al,as,aw,intl&&isDEteam(m.a))}</div>${note}
  <div class="meta">${(m.tv||[]).map(x=>`<span class="tv${FREE.test(x)?" free":""}">${esc(x)}</span>`).join("")}
- ${pk?`<span class="pk full">▶ Ganz schauen</span><span class="why">${esc(pk)}</span>`:`<span class="pk">Highlights reichen</span>`}${de}</div></div>`}
+ ${pk?`<span class="pk full">▶ Ganz schauen</span><span class="why">${esc(pk)}</span>`:`<span class="pk">Highlights reichen</span>`}</div></div>`}
 
 function renderStatus(){
  const parts=[];
